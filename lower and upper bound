@@ -1,0 +1,41 @@
+public class upperandlower {
+    public static int upper(int[] nums, int target) {
+        int start = 0;
+        int end = nums.length - 1;
+        int ans = 10;
+        while (start <= end) {
+            int mid = (start + end) / 2;
+            if (nums[mid] >= target) {
+                ans = mid;
+                end= mid-1;
+            } else {
+                start = mid + 1;
+            }
+        }
+        return ans;
+    }
+    public static int lower(int[] nums, int target) {
+        int start = 0;
+        int end = nums.length - 1;
+        int ans = 10;
+        while (start <= end) {
+            int mid = (start + end) / 2;
+            if (nums[mid] > target) {
+                ans = mid;
+                end= mid-1;
+            } else {
+                start = mid + 1;
+            }
+        }
+        return ans;
+    }
+    public static void main(String[] args) {
+        int[] arr = {0,1,2,5,6,8,9};
+        int f = upper(arr,2);
+        System.out.println(f);
+        int g = lower(arr,2);
+        System.out.println(g);
+    }
+
+}
+
