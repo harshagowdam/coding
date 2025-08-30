@@ -1,0 +1,28 @@
+import java.util.*;
+
+public class LC658 {
+    public static List<Integer> findClosestElements(int[] arr, int k, int x) { // find cloasest element of x
+        int left = 0;
+        int right = arr.length - 1;
+        while (right - left >= k) {
+            if (Math.abs(arr[left] - x) > Math.abs(arr[right] - x)) {
+                left++;  
+            } else {
+                right--; 
+            }
+        }
+        List<Integer> result = new ArrayList<>();
+        for (int i = left; i <= right; i++) {
+            result.add(arr[i]);
+        }
+        return result;
+    }
+
+    public static void main(String[] args) {
+        int[] arr = {1,2,3,4,5};
+        int k = 4, x = 3;
+
+        List<Integer> res = findClosestElements(arr, k, x);
+        System.out.println(res); // [1, 2, 3, 4]
+    }
+}
